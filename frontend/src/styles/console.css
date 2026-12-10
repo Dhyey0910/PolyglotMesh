@@ -1,0 +1,63 @@
+.console {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.console-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--panel-raised);
+  border-bottom: 1px solid var(--border);
+}
+
+.console-title {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.console-body {
+  flex: 1;
+  min-height: 160px;
+  padding: 12px 14px;
+  overflow: auto;
+}
+
+.console-body pre {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.stdout {
+  color: var(--text);
+}
+
+.stderr {
+  color: var(--danger);
+}
+
+.run-button {
+  padding: 8px 22px;
+  background: var(--accent);
+  border: 1px solid var(--accent-strong);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.run-button:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.run-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
