@@ -13,3 +13,7 @@ sandbox:
   timeout-ms: 3000
   statement-limit: 5000000
   max-output-chars: 10000
+
+benchmark:
+  # Simulated network + container hop for the "traditional" REST comparison
+  mock-rest-latency-ms: 8
