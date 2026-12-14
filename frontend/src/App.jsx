@@ -1,19 +1,31 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CodeEditor from './components/CodeEditor.jsx';
 import ConsolePanel from './components/ConsolePanel.jsx';
 import EditorTabs from './components/EditorTabs.jsx';
-import { executeCode } from './api.js';
+import MetricCards from './components/MetricCards.jsx';
+import { executeCode, fetchBenchmark } from './api.js';
 import { TABS, TEMPLATES } from './templates.js';
-import './styles/console.css';
 
 export default function App() {
   const [activeId, setActiveId] = useState('python');
   const [sources, setSources] = useState(TEMPLATES);
   const [result, setResult] = useState(null);
   const [running, setRunning] = useState(false);
+  const [metrics, setMetrics] = useState(null);
+  const [measuring, setMeasuring] = useState(false);
   const tab = TABS.find((t) => t.id === activeId);
 
   const updateSource = (code) => setSources((prev) => ({ ...prev, [activeId]: code }));
+
+  const measure = () => {
+    setMeasuring(true);
+    fetchBenchmark()
+      .then(setMetrics)
+      .catch(() => setMetrics(null))
+      .finally(() => setMeasuring(false));
+  };
+
+  useEffect(measure, []);
 
   const run = async () => {
     setRunning(true);
@@ -48,6 +60,12 @@ export default function App() {
         </section>
         <ConsolePanel result={result} running={running} />
       </main>
+      <MetricCards
+        metrics={metrics}
+        lastMs={result?.durationMs}
+        loading={measuring}
+        onRefresh={measure}
+      />
     </div>
   );
 }

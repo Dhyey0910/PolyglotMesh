@@ -15,3 +15,7 @@ export function executeCode(language, code, dataset = null) {
     body: JSON.stringify({ language, code, dataset }),
   }).then(parse);
 }
+
+export function fetchBenchmark(iterations = 200) {
+  return fetch(`/api/benchmark?iterations=${iterations}`).then(parse);
+}
