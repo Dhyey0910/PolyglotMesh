@@ -18,15 +18,18 @@ public class PolyglotExecutionService {
     private final SandboxProperties properties;
     private final Watchdog watchdog;
     private final ExecutionErrorMapper errorMapper;
+    private final DataBindingService dataBindings;
 
     public PolyglotExecutionService(SandboxContextFactory contextFactory,
                                     SandboxProperties properties,
                                     Watchdog watchdog,
-                                    ExecutionErrorMapper errorMapper) {
+                                    ExecutionErrorMapper errorMapper,
+                                    DataBindingService dataBindings) {
         this.contextFactory = contextFactory;
         this.properties = properties;
         this.watchdog = watchdog;
         this.errorMapper = errorMapper;
+        this.dataBindings = dataBindings;
     }
 
     public ExecutionResult execute(ExecutionRequest request) {
@@ -39,6 +42,7 @@ public class PolyglotExecutionService {
         Watchdog.Guard guard = watchdog.arm(ctx);
 
         try (ctx) {
+            dataBindings.bind(ctx, request);
             ctx.eval(lang, request.code());
             return ExecutionResult.success(request.language(), out.text(), millisSince(start));
 
