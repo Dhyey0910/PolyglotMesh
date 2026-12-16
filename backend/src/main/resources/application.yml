@@ -4,6 +4,14 @@ server:
 spring:
   application:
     name: polyglotmesh
+  datasource:
+    url: jdbc:h2:file:./data/polyglotmesh;AUTO_SERVER=true
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
 
 polyglotmesh:
   # Runs a tiny Python + JS smoke test on startup (Week 1 goal)
