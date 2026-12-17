@@ -31,3 +31,15 @@ try (ctx) {
 }
 `,
 };
+
+// Uses the mock MongoDB client that the Java backend injects as "db".
+export const DATA_EXAMPLE = `# 'db' is a mock MongoDB client supplied by Java.
+# Java fetches the documents, Python processes them in the same JVM.
+total = 0
+for product in db.find("products", "category", "electronics"):
+    value = product["price"] * product["stock"]
+    total += value
+    print(product["name"], "stock value:", value)
+
+print("Electronics stock value:", total)
+`;
