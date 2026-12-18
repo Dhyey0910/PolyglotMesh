@@ -1,13 +1,13 @@
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
 
 spring:
   application:
     name: polyglotmesh
   datasource:
-    url: jdbc:h2:file:./data/polyglotmesh;AUTO_SERVER=true
-    username: sa
-    password: ""
+    url: ${DB_URL:jdbc:h2:file:./data/polyglotmesh;AUTO_SERVER=true}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
   jpa:
     hibernate:
       ddl-auto: update
@@ -15,13 +15,13 @@ spring:
 
 polyglotmesh:
   # Runs a tiny Python + JS smoke test on startup (Week 1 goal)
-  hello: true
+  hello: ${POLYGLOT_HELLO:true}
 
 sandbox:
-  timeout-ms: 3000
-  statement-limit: 5000000
-  max-output-chars: 10000
+  timeout-ms: ${SANDBOX_TIMEOUT_MS:3000}
+  statement-limit: ${SANDBOX_STATEMENT_LIMIT:5000000}
+  max-output-chars: ${SANDBOX_MAX_OUTPUT_CHARS:10000}
 
 benchmark:
   # Simulated network + container hop for the "traditional" REST comparison
-  mock-rest-latency-ms: 8
+  mock-rest-latency-ms: ${BENCHMARK_REST_LATENCY_MS:8}
